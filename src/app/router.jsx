@@ -16,6 +16,7 @@ const ForgotPassword = lazy(() => import('../features/auth/pages/ForgotPassword'
 const ResetPassword = lazy(() => import('../features/auth/pages/ResetPassword'));
 const EmailVerification = lazy(() => import('../features/auth/pages/EmailVerification'));
 const AccountCreated = lazy(() => import('../features/auth/pages/AccountCreated'));
+const WaitingApproval = lazy(() => import('../features/auth/pages/WaitingApproval'));
 
 // ── Landing ────────────────────────────────────────────────
 const Landing = lazy(() => import('../features/landing/pages/Landing'));
@@ -103,6 +104,7 @@ export default function AppRouter() {
           <Route path="/" element={<Landing />} />
           <Route path="/register" element={<Register />} />
           <Route path="/verify-email" element={<EmailVerification />} />
+          <Route path="/waiting-approval" element={<WaitingApproval />} />
         </Route>
         {/* Handles its own redirect: it signs the user in, then continues to the chosen page */}
         <Route path="/welcome" element={<AccountCreated />} />

@@ -1,16 +1,13 @@
-import pageBackground from '../assets/auth/login-page-bg.jpg';
 import panelBackground from '../assets/auth/login-panel-bg.jpg';
 
-// Shared shell for auth screens: full-screen background with a centered split card —
+// Shared shell for auth screens: cream page background with a centered split card —
 // brand panel on the left (lg+), page content (children) on the right.
+// Matches the Figma auth frames (Module 01 — Authentication).
 // Intentionally ignores dark mode to match the reference design — no dark: variants here.
 export default function AuthSplitLayout({ children }) {
   return (
-    <div
-      className="flex min-h-screen flex-col items-center justify-center bg-primary bg-cover bg-center p-4 font-sans text-gray-900 lg:bg-fixed"
-      style={{ backgroundImage: `url(${pageBackground})` }}
-    >
-      <p className="mb-6 text-3xl font-bold tracking-tight text-white lg:hidden">Gradify</p>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FBF9F4] p-4 font-sans text-gray-900">
+      <p className="mb-6 text-3xl font-bold tracking-tight text-[#1B2858] lg:hidden">Gradify</p>
 
       <div className="grid w-full max-w-[448px] overflow-hidden rounded-2xl shadow-card lg:min-h-[550px] lg:max-w-[896px] lg:grid-cols-2 lg:rounded-3xl">
         <aside
