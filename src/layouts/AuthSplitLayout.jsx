@@ -22,6 +22,10 @@ export default function AuthSplitLayout({ children }) {
           {children}
         </section>
       </div>
+
+      <p className="mt-6 text-center text-xs text-[#8A8F98]">
+        © 2025 Gradify Systems, Inc. All rights reserved.
+      </p>
     </div>
   );
 }
