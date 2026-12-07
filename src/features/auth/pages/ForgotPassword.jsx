@@ -49,14 +49,6 @@ export default function ForgotPassword() {
 
   return (
     <div className="w-full">
-      <Link
-        to="/auth/login"
-        className="mb-6 inline-flex items-center gap-2 text-sm text-link hover:underline"
-      >
-        <ArrowLeft size={16} />
-        Back to Login
-      </Link>
-
       <div className="mb-6 text-center">
         <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Mail size={26} />
@@ -123,8 +115,12 @@ export default function ForgotPassword() {
           {isSubmitting ? 'Sending...' : 'Send Reset Link'}
         </Button>
 
-        <Link to="/auth/login" className="text-center text-sm font-medium text-link-navy hover:underline">
-          Cancel
+        <Link
+          to="/auth/login"
+          className="inline-flex items-center justify-center gap-2 text-center text-sm font-medium text-link-navy hover:underline"
+        >
+          <ArrowLeft size={16} />
+          Back to Login
         </Link>
       </form>
     </div>

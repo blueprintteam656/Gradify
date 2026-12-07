@@ -234,6 +234,10 @@ export default function Register() {
 
   return (
     <AuthCenteredLayout>
+      <div className="fixed top-4 right-6 text-xs font-medium tracking-wide text-gray-500">
+        Academic Year 2026-2027
+      </div>
+
       {stepBanner && (
         <div
           role="alert"
