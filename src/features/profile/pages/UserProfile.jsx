@@ -183,7 +183,7 @@ export default function UserProfile() {
               Dashboard › <b className="text-slate-800">My Profile</b>
             </p>
             <div className="mt-1 flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-[#0f1d4a]">My Profile</h1>
+              <h1 className="text-2xl font-bold text-[#0f1d4a]">User Profile</h1>
               {academic.academicId && (
                 <span className="rounded-md bg-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
                   ID: {academic.academicId}
@@ -191,7 +191,7 @@ export default function UserProfile() {
               )}
             </div>
             <p className="mt-1 text-sm text-slate-500">
-              Manage your personal information, verified competencies, and active graduation milestones.
+              Manage your personal information and assigned projects
             </p>
           </div>
 

@@ -125,7 +125,7 @@ export default function QuickActions() {
                 <span className="text-indigo-600">Workspace Operations Hub</span>
                 <span className="rounded bg-indigo-50 px-2 py-0.5 text-indigo-700">v2.4 Production Sandbox</span>
               </div>
-              <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#102452]">Quick Actions & Operations</h1>
+              <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#102452]">Quick Actions</h1>
               <p className="mt-2 text-sm leading-6 text-slate-500">Instant role-authorized shortcuts for rapid project workflows, task delegation, and AI assistance across the capstone lifecycle.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[#f8f7f4] p-3 text-xs">

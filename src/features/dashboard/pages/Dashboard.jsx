@@ -33,19 +33,19 @@ const DESIGN_PLACEHOLDER_STATS = {
   completedTasks: 12,
 };
 
-const FILTERS = ["All Tasks", "In Progress", "In Review", "Completed"];
+const FILTERS = ["All Tasks", "In Progress", "Under Review", "Completed"];
 
 const STATUS = {
   TODO: ["To Do", "bg-slate-100 text-slate-600"],
-  IN_PROGRESS: ["In Progress", "bg-blue-50 text-blue-700"],
-  IN_REVIEW: ["In Review", "bg-amber-50 text-amber-700"],
+  IN_PROGRESS: ["In Progress", "bg-emerald-50 text-emerald-700"],
+  IN_REVIEW: ["Under Review", "bg-indigo-50 text-indigo-700"],
   DONE: ["Completed", "bg-emerald-50 text-emerald-700"],
 };
 
 const PRIORITY = {
   LOW: "bg-slate-100 text-slate-600",
-  MEDIUM: "bg-amber-50 text-amber-700",
-  HIGH: "bg-rose-50 text-rose-700",
+  MEDIUM: "bg-sky-50 text-sky-700",
+  HIGH: "bg-amber-50 text-amber-700",
   CRITICAL: "bg-rose-100 text-rose-800",
 };
 
@@ -248,7 +248,7 @@ export default function Dashboard() {
       const matchesFilter =
         filter === "All Tasks" ||
         (filter === "In Progress" && task.status === "IN_PROGRESS") ||
-        (filter === "In Review" && task.status === "IN_REVIEW") ||
+        (filter === "Under Review" && task.status === "IN_REVIEW") ||
         (filter === "Completed" && task.status === "DONE");
 
       return matchesSearch && matchesFilter;
@@ -299,11 +299,11 @@ export default function Dashboard() {
             </p>
 
             <h1 className="mt-1 text-2xl font-bold text-[#0f1d4a]">
-              Welcome back, {firstName}! 👋
+              Dashboard
             </h1>
 
             <p className="mt-1 text-sm text-slate-500">
-              Here's what's happening with your graduation projects.
+              Welcome back, {firstName}. Here is your graduation workspace at a glance.
             </p>
           </div>
 
