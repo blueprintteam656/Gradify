@@ -6,12 +6,10 @@ import {
   Check,
   CheckCircle2,
   Clock,
-  Globe,
   Lock,
   Plus,
   Save,
   ShieldCheck,
-  Sparkles,
   Upload,
   UserRound,
   X,
@@ -279,7 +277,7 @@ export default function EditProfile() {
 
   return (
     <ProfileShell active="Dashboard">
-      <div className="mx-auto w-full max-w-6xl px-6 py-5">
+      <div className="mx-auto w-full max-w-4xl px-6 py-5">
         {message && (
           <div
             role="status"
@@ -296,7 +294,10 @@ export default function EditProfile() {
         )}
 
         {errors.form && (
-          <div role="alert" className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
+          <div
+            role="alert"
+            className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800"
+          >
             {errors.form}
           </div>
         )}
@@ -305,7 +306,8 @@ export default function EditProfile() {
         <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs text-slate-500">
-              Dashboard › My Profile › <span className="font-medium text-indigo-600">Edit Profile</span>
+              Dashboard › My Profile ›{' '}
+              <span className="font-medium text-indigo-600">Edit Profile</span>
             </p>
             <h1 className="mt-1 text-2xl font-bold text-[#0f1d4a]">Edit Profile</h1>
             <p className="mt-1 text-sm text-slate-500">
@@ -313,169 +315,77 @@ export default function EditProfile() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Link
-              to="/profile"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-            >
-              <ArrowLeft size={14} />
-              Back to Profile
-            </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-violet-100 px-3 py-2 text-xs font-semibold text-violet-700">
-              <Sparkles size={12} />
-              AI Portfolio Ready
-            </span>
-          </div>
+          <Link
+            to="/profile"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <ArrowLeft size={14} />
+            Back to Profile
+          </Link>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(300px,360px)_1fr]"
-        >
-          {/* ---------------- left column ---------------- */}
-          <div className="flex flex-col gap-5">
-            <section className={cardClass}>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900">Profile Avatar</h2>
-                  <p className="text-xs text-slate-500">
-                    Visible to supervisors, team peers, and reviewers.
-                  </p>
-                </div>
-                {roleLabel && (
-                  <span className="shrink-0 rounded-full bg-[#1b2559] px-3 py-1 text-[11px] font-semibold text-white">
-                    {roleLabel}
-                  </span>
-                )}
-              </div>
-
-              <div className="mt-4 flex items-center gap-4">
-                <div className="relative shrink-0">
-                  <div className="flex size-24 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#1b2559] to-indigo-600 text-3xl font-bold text-white">
-                    {preview ? (
-                      <img src={preview} alt="Profile preview" className="size-full object-cover" />
-                    ) : initials ? (
-                      initials
-                    ) : (
-                      <UserRound size={42} />
-                    )}
-                  </div>
-                  <span className="absolute bottom-0 right-0 flex size-6 items-center justify-center rounded-full border-2 border-white bg-emerald-500 text-white">
-                    <Check size={12} />
-                  </span>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
-                    >
-                      <Upload size={12} />
-                      Upload New
-                    </button>
-                    {preview && (
-                      <button
-                        type="button"
-                        onClick={handleRemoveImage}
-                        className="text-xs font-semibold text-red-600 hover:underline"
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div>
-                  <p className="mt-2 text-[11px] leading-snug text-slate-500">
-                    JPG, JPEG or PNG. Maximum size 5 MB. Square aspect ratio recommended.
-                  </p>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-                    onChange={handleImageChange}
-                    className="sr-only"
-                  />
-                </div>
-              </div>
-
-              <FieldError>{errors.profilePicture}</FieldError>
-
-              <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border border-violet-100 bg-violet-50 px-3 py-2.5">
-                <div className="flex items-start gap-2 text-xs">
-                  <Sparkles size={14} className="mt-0.5 shrink-0 text-violet-600" />
-                  <div>
-                    <p className="font-semibold text-violet-900">Enhance Academic Portrait</p>
-                    <p className="text-violet-700/80">
-                      Gradify AI can format lighting and neutral backgrounds for formal thesis defenses.
-                    </p>
-                  </div>
-                </div>
-                {/* TODO: connect to the AI Workspace module */}
-                <button
-                  type="button"
-                  disabled
-                  className="text-xs font-semibold text-violet-700 underline disabled:opacity-60"
-                >
-                  Try
-                </button>
-              </div>
-            </section>
-
-            {/* read-only: set at registration */}
-            <section className={cardClass}>
-              <div className="flex items-center gap-2">
-                <ShieldCheck size={18} className="text-[#1b2559]" />
-                <h2 className="text-sm font-bold text-slate-900">Account &amp; academic information</h2>
-                <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
-                  <Lock size={9} />
-                  LOCKED
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-slate-500">
-                These fields are set at registration and cannot be edited here.
-              </p>
-
-              <div className="mt-3 flex flex-col gap-2">
-                <LockedItem
-                  label="Registered academic email"
-                  value={currentUser?.email}
-                  verified={Boolean(currentUser?.isVerified)}
-                  icon={<Lock size={12} className="text-slate-400" />}
-                />
-                <LockedItem label="University affiliation" value={academic.university} />
-                <div className="grid grid-cols-2 gap-2">
-                  <LockedItem label="Faculty / School" value={academic.faculty} />
-                  <LockedItem label="Department" value={academic.department} />
-                  <LockedItem label="Account hierarchy" value={roleLabel} />
-                  <LockedItem
-                    label="Graduation year"
-                    value={academic.graduationYear ? `Class of ${academic.graduationYear}` : ''}
-                  />
-                </div>
-              </div>
-
-              <p className="mt-3 text-xs text-slate-500">
-                Need a correction? Contact your System Administrator.
-              </p>
-            </section>
-          </div>
-
-          {/* ---------------- right column ---------------- */}
-          <section className={`${cardClass} flex flex-col`}>
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+          {/* ---------------- personal information ---------------- */}
+          <section className={cardClass}>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900">Personal Information</h2>
-                <p className="text-xs text-slate-500">
-                  Update your editable account details.
-                </p>
+                <h2 className="text-sm font-bold text-slate-900">Personal information</h2>
+                <p className="text-xs text-slate-500">Update your editable account details.</p>
               </div>
-              {academic.academicId && (
-                <span className="shrink-0 rounded bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-500">
-                  ID: #{academic.academicId}
+              {roleLabel && (
+                <span className="shrink-0 rounded-full bg-[#1b2559] px-3 py-1 text-[11px] font-semibold text-white">
+                  {roleLabel}
                 </span>
               )}
             </div>
+
+            {/* profile picture */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+              <div className="flex items-center gap-4">
+                <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#1b2559] to-indigo-600 text-lg font-bold text-white">
+                  {preview ? (
+                    <img src={preview} alt="Profile preview" className="size-full object-cover" />
+                  ) : initials ? (
+                    initials
+                  ) : (
+                    <UserRound size={26} />
+                  )}
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-slate-700">Profile Picture (optional)</p>
+                  <p className="mt-0.5 text-[11px] text-slate-500">JPG, JPEG or PNG · Max 5 MB</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                {preview && (
+                  <button
+                    type="button"
+                    onClick={handleRemoveImage}
+                    className="text-xs font-semibold text-red-600 hover:underline"
+                  >
+                    Remove
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
+                >
+                  <Upload size={12} />
+                  Change photo
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                  onChange={handleImageChange}
+                  className="sr-only"
+                />
+              </div>
+            </div>
+
+            <FieldError>{errors.profilePicture}</FieldError>
 
             <div className="mt-5 flex flex-col gap-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -499,11 +409,9 @@ export default function EditProfile() {
                 </div>
 
                 <div>
-                  <div className="mb-1.5 flex items-baseline justify-between">
-                    <label htmlFor="lastName" className="text-xs font-semibold text-slate-700">
-                      Last Name (optional)
-                    </label>
-                  </div>
+                  <label htmlFor="lastName" className="mb-1.5 block text-xs font-semibold text-slate-700">
+                    Last Name (optional)
+                  </label>
                   <input
                     id="lastName"
                     name="lastName"
@@ -517,81 +425,75 @@ export default function EditProfile() {
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="username" className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  Username <span className="text-red-500">*</span>
-                </label>
-                <div className="relative">
-                  <AtSign
-                    size={14}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                  />
-                  <input
-                    id="username"
-                    name="username"
-                    value={profile.username}
-                    onChange={handleChange}
-                    placeholder="Choose a username"
-                    autoComplete="username"
-                    className={`${fieldClass(errors.username)} pl-9`}
-                  />
-                </div>
-                {errors.username ? (
-                  <FieldError>{errors.username}</FieldError>
-                ) : (
-                  <p className="mt-1 text-[11px] text-slate-400">
-                    Used for capstone repo attribution, team tagging, and grading manifests.
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="phoneNumber"
-                  className="mb-1.5 block text-xs font-semibold text-slate-700"
-                >
-                  Phone Number <span className="text-red-500">*</span>
-                </label>
-                <div className="flex gap-2">
-                  <span className="flex items-center rounded-lg border border-slate-200 bg-slate-100 px-3 text-sm font-medium text-slate-700">
-                    +20
-                  </span>
-                  <input
-                    id="phoneNumber"
-                    name="phoneNumber"
-                    type="tel"
-                    value={profile.phoneNumber}
-                    onChange={handleChange}
-                    placeholder="101 234 5678"
-                    autoComplete="tel-national"
-                    className={fieldClass(errors.phoneNumber)}
-                  />
-                </div>
-                {errors.phoneNumber ? (
-                  <FieldError>{errors.phoneNumber}</FieldError>
-                ) : (
-                  <p className="mt-1 text-[11px] text-slate-400">
-                    Used strictly for critical advisor announcements and project meeting SMS
-                    broadcasts.
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <div className="mb-1.5 flex items-center justify-between">
-                  <label htmlFor="bio" className="text-xs font-semibold text-slate-700">
-                    Bio (optional)
-                  </label>
-                  {/* TODO: connect to the AI Workspace module */}
-                  <button
-                    type="button"
-                    disabled
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 disabled:opacity-60"
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="username"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
                   >
-                    <Sparkles size={11} />
-                    AI Rephrase
-                  </button>
+                    Username <span className="text-red-500">*</span>
+                  </label>
+                  <div className="relative">
+                    <AtSign
+                      size={14}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                    />
+                    <input
+                      id="username"
+                      name="username"
+                      value={profile.username}
+                      onChange={handleChange}
+                      placeholder="Choose a username"
+                      autoComplete="username"
+                      className={`${fieldClass(errors.username)} pl-9`}
+                    />
+                  </div>
+                  {errors.username ? (
+                    <FieldError>{errors.username}</FieldError>
+                  ) : (
+                    <p className="mt-1 text-[11px] text-slate-400">
+                      Used for capstone repo attribution, team tagging, and grading manifests.
+                    </p>
+                  )}
                 </div>
+
+                <div>
+                  <label
+                    htmlFor="phoneNumber"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
+                  >
+                    Phone Number <span className="text-red-500">*</span>
+                  </label>
+                  <div className="flex gap-2">
+                    <span className="flex items-center rounded-lg border border-slate-200 bg-slate-100 px-3 text-sm font-medium text-slate-700">
+                      +20
+                    </span>
+                    <input
+                      id="phoneNumber"
+                      name="phoneNumber"
+                      type="tel"
+                      value={profile.phoneNumber}
+                      onChange={handleChange}
+                      placeholder="101 234 5678"
+                      autoComplete="tel-national"
+                      className={fieldClass(errors.phoneNumber)}
+                    />
+                  </div>
+                  {errors.phoneNumber ? (
+                    <FieldError>{errors.phoneNumber}</FieldError>
+                  ) : (
+                    <p className="mt-1 text-[11px] text-slate-400">
+                      Used strictly for critical advisor announcements and project meeting SMS
+                      broadcasts.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="bio" className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  Bio (optional)
+                </label>
                 <textarea
                   id="bio"
                   name="bio"
@@ -619,8 +521,12 @@ export default function EditProfile() {
 
               <div>
                 <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                  <span className="text-xs font-semibold text-slate-700">Technical Skills &amp; Stack</span>
-                  <span className="text-[11px] text-slate-400">Shown on graduation showcase directory</span>
+                  <span className="text-xs font-semibold text-slate-700">
+                    Technical Skills &amp; Stack
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    Shown on graduation showcase directory
+                  </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5">
                   {profile.skills.map((skill) => (
@@ -675,85 +581,83 @@ export default function EditProfile() {
                   )}
                 </div>
               </div>
-
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                  Privacy &amp; defense settings
-                </p>
-                <div className="mt-2 flex items-center justify-between gap-4">
-                  <div className="flex items-start gap-2.5">
-                    <Globe size={16} className="mt-0.5 shrink-0 text-slate-600" />
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900">
-                        Publish to University Capstone Gallery
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        Allows accredited industry scouts to view graduation defense projects.
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={profile.publishToGallery}
-                    aria-label="Publish to University Capstone Gallery"
-                    onClick={() => {
-                      setProfile((previous) => ({
-                        ...previous,
-                        publishToGallery: !previous.publishToGallery,
-                      }));
-                      setMessage('');
-                    }}
-                    className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                      profile.publishToGallery ? 'bg-indigo-600' : 'bg-slate-300'
-                    }`}
-                  >
-                    <span
-                      className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${
-                        profile.publishToGallery ? 'left-[22px]' : 'left-0.5'
-                      }`}
-                    />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* footer actions */}
-            <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-                {currentUser?.updatedAt && (
-                  <>
-                    <Clock size={12} />
-                    Last updated:{' '}
-                    {new Intl.DateTimeFormat(undefined, {
-                      dateStyle: 'medium',
-                      timeStyle: 'short',
-                    }).format(new Date(currentUser.updatedAt))}{' '}
-                    by you
-                  </>
-                )}
-              </span>
-
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => window.history.back()}
-                  className="rounded-lg px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-                >
-                  Cancel
-                </button>
-
-                <button
-                  type="submit"
-                  disabled={isSaving || !isDirty}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#0f1d4a] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1b2a66] disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <Save size={14} />
-                  {isSaving ? 'Saving...' : 'Save Changes'}
-                </button>
-              </div>
             </div>
           </section>
+
+          {/* ---------------- locked academic information ---------------- */}
+          <section className={cardClass}>
+            <div className="flex items-center gap-2">
+              <ShieldCheck size={18} className="text-[#1b2559]" />
+              <h2 className="text-sm font-bold text-slate-900">Account &amp; academic information</h2>
+              <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                <Lock size={9} />
+                LOCKED
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-slate-500">
+              These fields are set at registration and cannot be edited here.
+            </p>
+
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <LockedItem
+                label="University Email"
+                value={currentUser?.email}
+                verified={Boolean(currentUser?.isVerified)}
+                icon={<Lock size={12} className="text-slate-400" />}
+              />
+              <LockedItem label="Role" value={roleLabel} />
+              <LockedItem
+                label="Graduation Year"
+                value={academic.graduationYear ? String(academic.graduationYear) : ''}
+              />
+              <LockedItem label="University" value={academic.university} />
+              <LockedItem
+                label="Faculty / Department"
+                value={[academic.faculty, academic.department].filter(Boolean).join(' / ')}
+              />
+              <LockedItem label="Academic ID" value={academic.academicId} />
+            </div>
+
+            <p className="mt-3 text-xs text-slate-500">
+              Need a correction? Contact your System Administrator.
+            </p>
+          </section>
+
+          {/* ---------------- actions ---------------- */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+              {currentUser?.updatedAt && (
+                <>
+                  <Clock size={12} />
+                  Last updated:{' '}
+                  {new Intl.DateTimeFormat(undefined, {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  }).format(new Date(currentUser.updatedAt))}{' '}
+                  by you
+                </>
+              )}
+            </span>
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => window.history.back()}
+                className="rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                disabled={isSaving || !isDirty}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0f1d4a] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1b2a66] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Save size={14} />
+                {isSaving ? 'Saving...' : 'Save Changes'}
+              </button>
+            </div>
+          </div>
         </form>
       </div>
     </ProfileShell>
