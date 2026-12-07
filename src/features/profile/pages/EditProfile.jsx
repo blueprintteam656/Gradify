@@ -309,7 +309,7 @@ export default function EditProfile() {
             </p>
             <h1 className="mt-1 text-2xl font-bold text-[#0f1d4a]">Edit Profile</h1>
             <p className="mt-1 text-sm text-slate-500">
-              Update and fine-tune your public student portfolio and communication channels.
+              Manage your personal information and view your locked academic details.
             </p>
           </div>
 
@@ -426,15 +426,14 @@ export default function EditProfile() {
             <section className={cardClass}>
               <div className="flex items-center gap-2">
                 <ShieldCheck size={18} className="text-[#1b2559]" />
-                <h2 className="text-sm font-bold text-slate-900">Institutional Details</h2>
+                <h2 className="text-sm font-bold text-slate-900">Account &amp; academic information</h2>
                 <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
                   <Lock size={9} />
                   LOCKED
                 </span>
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                Academic credentials are verified by the registrar and can only be amended by the
-                System Administrator.
+                These fields are set at registration and cannot be edited here.
               </p>
 
               <div className="mt-3 flex flex-col gap-2">
@@ -468,8 +467,7 @@ export default function EditProfile() {
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Personal Information</h2>
                 <p className="text-xs text-slate-500">
-                  Manage the public identity details and contact preferences associated with your
-                  account.
+                  Update your editable account details.
                 </p>
               </div>
               {academic.academicId && (
@@ -503,9 +501,8 @@ export default function EditProfile() {
                 <div>
                   <div className="mb-1.5 flex items-baseline justify-between">
                     <label htmlFor="lastName" className="text-xs font-semibold text-slate-700">
-                      Last Name
+                      Last Name (optional)
                     </label>
-                    <span className="text-[11px] text-slate-400">(Family Name)</span>
                   </div>
                   <input
                     id="lastName"
@@ -583,7 +580,7 @@ export default function EditProfile() {
               <div>
                 <div className="mb-1.5 flex items-center justify-between">
                   <label htmlFor="bio" className="text-xs font-semibold text-slate-700">
-                    Bio &amp; Research Statement
+                    Bio (optional)
                   </label>
                   {/* TODO: connect to the AI Workspace module */}
                   <button
@@ -608,7 +605,7 @@ export default function EditProfile() {
                   {errors.bio ? (
                     <FieldError>{errors.bio}</FieldError>
                   ) : (
-                    <span className="text-[11px] text-slate-400">Markdown formatting is supported.</span>
+                    <span className="text-[11px] text-slate-400">Maximum 300 characters</span>
                   )}
                   <p
                     className={`text-[11px] ${
