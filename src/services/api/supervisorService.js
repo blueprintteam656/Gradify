@@ -1,16 +1,12 @@
 
 import { getSupervisorDashboard as getMockSupervisorDashboard } from "../mock/mockSupervisorService";
+import { API_BASE_URL } from "./apiBase";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 
 async function apiRequest(path, token, options = {}) {
-  if (!API_BASE_URL) {
-    throw new Error("VITE_API_BASE_URL is not configured.");
-  }
-
   const response = await fetch(
-    `${API_BASE_URL.replace(/\/$/, "")}${path}`,
+    `${API_BASE_URL}${path}`,
     {
       ...options,
       headers: {
