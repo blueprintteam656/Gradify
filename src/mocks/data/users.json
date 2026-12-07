@@ -1,22 +1,23 @@
-[{
-  "id": "u1",
-  "name": "Alice Johnson",
-  "username": "alice",
-  "email": "alice@gradify.io",
-  "phone": "01012345678",
-  "password": "Gradify@123",
-  "role": "TeamLeader",
-  "isVerified": true,
-  "avatar": null,
-  "createdAt": "2026-08-01T10:00:00Z",
-  "university": "Example University",
-  "faculty": "Faculty of Computers and Information",
-  "department": "Computer Science",
-  "studentId": "2301001",
-  "graduationYear": 2027,
-  "gpa": 3.50,
-  "academicEmail": "alice@gradify.io"
-},
+[
+  {
+    "id": "u1",
+    "name": "Alice Johnson",
+    "username": "alice",
+    "email": "alice@gradify.io",
+    "phone": "01012345678",
+    "password": "Gradify@123",
+    "role": "TeamLeader",
+    "isVerified": true,
+    "avatar": null,
+    "createdAt": "2026-08-01T10:00:00Z",
+    "university": "Example University",
+    "faculty": "Faculty of Computers and Information",
+    "department": "Computer Science",
+    "studentId": "2301001",
+    "graduationYear": 2027,
+    "gpa": 3.5,
+    "academicEmail": "alice@gradify.io"
+  },
   {
     "id": "u2",
     "name": "Bob Smith",
@@ -64,5 +65,44 @@
     "isVerified": false,
     "avatar": null,
     "createdAt": "2026-09-20T12:00:00Z"
+  },
+  {
+    "id": "u6",
+    "name": "Layla Ibrahim",
+    "username": "layla",
+    "email": "layla.ibrahim@eelu.edu.eg",
+    "phone": "01055512345",
+    "password": "Gradify@123",
+    "role": "Supervisor",
+    "isVerified": true,
+    "accountStatus": "pendingApproval",
+    "avatar": null,
+    "createdAt": "2026-11-02T09:00:00Z"
+  },
+  {
+    "id": "u7",
+    "name": "Tarek Adel",
+    "username": "tarek",
+    "email": "tarek.adell@eelu.edu.eg",
+    "phone": "01155512345",
+    "password": "Gradify@123",
+    "role": "Supervisor",
+    "isVerified": true,
+    "accountStatus": "rejected",
+    "avatar": null,
+    "createdAt": "2026-11-04T09:00:00Z"
+  },
+  {
+    "id": "u8",
+    "name": "Omar Hassan",
+    "username": "omar",
+    "email": "omar.hassan@eelu.edu.eg",
+    "phone": "01255512345",
+    "password": "Gradify@123",
+    "role": "TeamMember",
+    "isVerified": true,
+    "accountStatus": "disabled",
+    "avatar": null,
+    "createdAt": "2026-10-20T09:00:00Z"
   }
 ]

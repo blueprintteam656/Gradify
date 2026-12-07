@@ -37,3 +37,6 @@ dist-ssr
 
 /.postman/
 /postman/
+
+# Keep the documented env template in the repo
+!.env.example

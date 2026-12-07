@@ -1,7 +1,7 @@
 import { getMockActivities } from "../mock/mockActivitiesService";
+import { API_BASE_URL } from "./apiBase";
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 function readAccessToken() {
   // Compatibility with the project's existing AuthContext session format.
@@ -40,7 +40,6 @@ function normalizeActivity(activity) {
 export async function getActivities({ user, signal } = {}) {
   if (USE_MOCK) return getMockActivities({ user });
 
-  if (!API_BASE_URL) throw new Error("VITE_API_BASE_URL is missing.");
   const token = readAccessToken();
   if (!token) throw new Error("No access token. Please sign in again.");
 

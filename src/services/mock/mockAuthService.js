@@ -29,10 +29,22 @@ const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_MS = 15 * 60 * 1000;
 
 const ERRORS = {
-  invalid: 'Invalid email/username or password.',
-  unverified: 'Account not verified. Please check your email.',
-  locked: 'Account temporarily locked. Try again later.',
+  invalid: 'Invalid credentials. Please verify your email and password.',
+  unverified: 'Your email is not verified yet. Check your inbox for the verification code.',
+  locked: 'Account temporarily locked. Try again in 15 minutes. Too many failed sign-in attempts.',
+  disabled: 'Your account has been disabled. Please contact an administrator.',
+  pending:
+    'Your supervisor account is waiting for Admin approval. You will receive an email once an administrator reviews your verified account.',
+  rejected:
+    'Your supervisor account has not been approved. Please check the administrative decision email sent to your university inbox. Dashboard access is not granted.',
 };
+
+// Auth errors carry a code so the UI can style the banner per state.
+function authError(code, message) {
+  const error = new Error(message);
+  error.code = code;
+  return error;
+}
 
 // key → { count, lockedUntil }
 const failedAttempts = new Map();
@@ -88,7 +100,13 @@ export async function login({ emailOrUsername, password, rememberMe = false }) {
 
   const record = failedAttempts.get(key);
   if (record?.lockedUntil) {
-    if (record.lockedUntil > Date.now()) throw new Error(ERRORS.locked);
+    if (record.lockedUntil > Date.now()) {
+      const minutes = Math.max(1, Math.ceil((record.lockedUntil - Date.now()) / 60000));
+      throw authError(
+        'locked',
+        `Account temporarily locked. Try again in ${minutes} minutes. Too many failed sign-in attempts.`,
+      );
+    }
     failedAttempts.delete(key);
   }
 
@@ -96,15 +114,23 @@ export async function login({ emailOrUsername, password, rememberMe = false }) {
     const count = (failedAttempts.get(key)?.count ?? 0) + 1;
     if (count >= MAX_FAILED_ATTEMPTS) {
       failedAttempts.set(key, { count, lockedUntil: Date.now() + LOCKOUT_MS });
-      throw new Error(ERRORS.locked);
+      throw authError(
+        'locked',
+        'Account temporarily locked. Try again in 15 minutes. Too many failed sign-in attempts.',
+      );
     }
     failedAttempts.set(key, { count, lockedUntil: null });
-    throw new Error(ERRORS.invalid);
+    throw authError('invalid', ERRORS.invalid);
   }
 
   failedAttempts.delete(key);
 
-  if (!user.isVerified) throw new Error(ERRORS.unverified);
+  // Account lifecycle states an Admin can put an account into.
+  if (user.accountStatus === 'disabled') throw authError('disabled', ERRORS.disabled);
+  if (user.accountStatus === 'pendingApproval') throw authError('pending', ERRORS.pending);
+  if (user.accountStatus === 'rejected') throw authError('rejected', ERRORS.rejected);
+
+  if (!user.isVerified) throw authError('unverified', ERRORS.unverified);
 
   return issueTokens(user, rememberMe);
 }
@@ -156,11 +182,22 @@ export async function register(payload) {
   return { user: toPublicUser(user) };
 }
 
+// Wrong-code counter, so the screen can show "N attempts remaining" like the Figma frame.
+let verificationAttempts = 0;
+const MAX_VERIFICATION_ATTEMPTS = 5;
+
 export async function verifyEmail(email, code) {
   await delay(800);
   const user = findUserByEmail(email);
   if (!user) throw new Error('We couldn’t find this sign-up. Please register again.');
-  if (code !== MOCK_VERIFICATION_CODE) throw new Error('Invalid verification code.');
+  if (code !== MOCK_VERIFICATION_CODE) {
+    verificationAttempts += 1;
+    const left = Math.max(0, MAX_VERIFICATION_ATTEMPTS - verificationAttempts);
+    throw new Error(
+      `The code you entered does not match our records. ${left} attempt${left === 1 ? '' : 's'} remaining.`,
+    );
+  }
+  verificationAttempts = 0;
   user.isVerified = true;
   return { user: toPublicUser(user) };
 }

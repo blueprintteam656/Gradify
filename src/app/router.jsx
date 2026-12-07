@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 
 import AuthLayout from '../layouts/AuthLayout';
+import AuthCardLayout from '../layouts/AuthCardLayout';
 import AppLayout from '../layouts/AppLayout';
 import ProtectedRoute from '../routes/ProtectedRoute';
 import GuestRoute from '../routes/GuestRoute';
@@ -17,6 +18,8 @@ const ResetPassword = lazy(() => import('../features/auth/pages/ResetPassword'))
 const EmailVerification = lazy(() => import('../features/auth/pages/EmailVerification'));
 const AccountCreated = lazy(() => import('../features/auth/pages/AccountCreated'));
 const WaitingApproval = lazy(() => import('../features/auth/pages/WaitingApproval'));
+const SessionExpired = lazy(() => import('../features/auth/pages/SessionExpired'));
+const AccessForbidden = lazy(() => import('../features/auth/pages/AccessForbidden'));
 
 // ── Landing ────────────────────────────────────────────────
 const Landing = lazy(() => import('../features/landing/pages/Landing'));
@@ -95,9 +98,17 @@ export default function AppRouter() {
         {/* ── Public / Auth routes ─────────────────────────── */}
         <Route element={<AuthLayout />}>
           <Route path="/auth/login" element={<Login />} />
+          <Route path="/auth/session-expired" element={<SessionExpired />} />
+        </Route>
+
+        {/* Password recovery: centered card, no split brand panel (Module 01) */}
+        <Route element={<AuthCardLayout />}>
           <Route path="/auth/forgot-password" element={<ForgotPassword />} />
           <Route path="/auth/reset-password" element={<ResetPassword />} />
         </Route>
+
+        {/* Admin Portal states that render their own layout (Module 01) */}
+        <Route path="/auth/access-forbidden" element={<AccessForbidden />} />
 
         {/* Signed-out only: landing + sign-up flow (each page renders its own layout) */}
         <Route element={<GuestRoute />}>

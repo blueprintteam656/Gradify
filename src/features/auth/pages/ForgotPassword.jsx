@@ -49,23 +49,15 @@ export default function ForgotPassword() {
 
   return (
     <div className="w-full">
-      <Link
-        to="/auth/login"
-        className="mb-6 inline-flex items-center gap-2 text-sm text-link hover:underline"
-      >
-        <ArrowLeft size={16} />
-        Back to Login
-      </Link>
-
       <div className="mb-6 text-center">
         <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Mail size={26} />
         </div>
 
-        <h1 className="text-2xl font-bold text-primary">Forgot Password?</h1>
+        <h1 className="text-2xl font-bold text-primary">Forgot your password?</h1>
 
         <p className="mt-3 text-sm leading-6 text-gray-600">
-          Enter your registered university email address and we’ll help you reset your password.
+          Enter your registered email address and we’ll send you instructions to reset your password.
         </p>
       </div>
 
@@ -92,7 +84,7 @@ export default function ForgotPassword() {
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
         <Input
-          label="University Email"
+          label="Email Address"
           name="email"
           type="email"
           value={email}
@@ -105,6 +97,11 @@ export default function ForgotPassword() {
           placeholder="student@university.edu"
           autoComplete="email"
           leftIcon={<Mail size={18} />}
+          helper={
+            <p className="text-xs text-gray-500">
+              We&apos;ll send a secure password reset link valid for 30 minutes.
+            </p>
+          }
           error={error && !success ? error : ''}
         />
 
@@ -118,8 +115,12 @@ export default function ForgotPassword() {
           {isSubmitting ? 'Sending...' : 'Send Reset Link'}
         </Button>
 
-        <Link to="/auth/login" className="text-center text-sm font-medium text-link-navy hover:underline">
-          Cancel
+        <Link
+          to="/auth/login"
+          className="inline-flex items-center justify-center gap-2 text-center text-sm font-medium text-link-navy hover:underline"
+        >
+          <ArrowLeft size={16} />
+          Back to Login
         </Link>
       </form>
     </div>

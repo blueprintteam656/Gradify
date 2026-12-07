@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { User, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
+import { User, Lock, Eye, EyeOff, ArrowRight, AlertTriangle } from 'lucide-react';
 import { MdPsychology } from 'react-icons/md';
 
 import Input from '../../../components/ui/Input';
@@ -11,13 +11,30 @@ import { ROLES } from '../../../constants/roles';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Banner styling per auth state, matching the Module 01 frames:
+// invalid / locked / disabled / rejected are red, pending approval is amber.
+const BANNER_STYLES = {
+  danger: 'border-red-200 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300',
+  warning:
+    'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300',
+};
+
+const NOTICE_KIND = {
+  invalid: 'danger',
+  locked: 'danger',
+  disabled: 'danger',
+  rejected: 'danger',
+  pending: 'warning',
+  unverified: 'warning',
+};
+
 function validate({ emailOrUsername, password }) {
   const errors = {};
   const identifier = emailOrUsername.trim();
   if (!identifier) {
     errors.emailOrUsername = 'Email or username is required.';
   } else if (identifier.includes('@') && !EMAIL_PATTERN.test(identifier)) {
-    errors.emailOrUsername = 'Enter a valid email address.';
+    errors.emailOrUsername = 'Please enter a valid university email address (e.g., student@university.edu)';
   }
   if (!password) errors.password = 'Password is required.';
   return errors;
@@ -27,6 +44,8 @@ function getHomeRoute(role) {
   return role === ROLES.SUPERVISOR ? '/supervisor' : '/dashboard';
 }
 
+
+
 export default function Login() {
   const { currentUser, login } = useAuth();
   const location = useLocation();
@@ -34,7 +53,8 @@ export default function Login() {
   const [form, setForm] = useState({ emailOrUsername: '', password: '', rememberMe: false });
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [serverError, setServerError] = useState('');
+  const [notice, setNotice] = useState(null); // { kind, message }
+  const [isLocked, setIsLocked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Covers both "already logged in" and "just logged in": send back to the
@@ -59,7 +79,7 @@ export default function Login() {
 
     const errors = validate(form);
     setFieldErrors(errors);
-    setServerError('');
+    setNotice(null);
     if (Object.keys(errors).length > 0) return;
 
     setIsSubmitting(true);
@@ -71,7 +91,10 @@ export default function Login() {
       });
       // Redirect happens on re-render via the currentUser check above.
     } catch (err) {
-      setServerError(err.message || 'Something went wrong. Please try again.');
+      const kind = NOTICE_KIND[err.code] ?? 'danger';
+      setNotice({ kind, message: err.message || 'Something went wrong. Please try again.' });
+      // A locked account cannot retry until the lockout window passes.
+      if (err.code === 'locked') setIsLocked(true);
       setIsSubmitting(false);
     }
   };
@@ -80,9 +103,13 @@ export default function Login() {
     <form noValidate onSubmit={handleSubmit} className="flex w-full flex-col gap-[23px]">
       <h1 className="text-center text-2xl font-bold text-primary">Welcome Back</h1>
 
-      {serverError && (
-        <div role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
-          {serverError}
+      {notice && (
+        <div
+          role="alert"
+          className={`flex items-start gap-2 rounded-lg border px-4 py-3 text-sm ${BANNER_STYLES[notice.kind]}`}
+        >
+          <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <span>{notice.message}</span>
         </div>
       )}
 
@@ -142,11 +169,11 @@ export default function Login() {
       <Button
         type="submit"
         fullWidth
-        disabled={!canSubmit}
+        disabled={!canSubmit || isLocked}
         loading={isSubmitting}
-        rightIcon={<ArrowRight size={16} />}
+        rightIcon={isLocked ? undefined : <ArrowRight size={16} />}
       >
-        {isSubmitting ? 'Signing In…' : 'Sign In'}
+        {isLocked ? 'Sign In — Locked' : isSubmitting ? 'Signing In…' : 'Sign In'}
       </Button>
 
       <p className="pb-[18px] text-center text-sm text-gray-600">

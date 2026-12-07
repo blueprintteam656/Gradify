@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight } from 'lucide-react';
 
 import AuthCenteredLayout from '../../../layouts/AuthCenteredLayout';
 import Logo from '../../../components/ui/Logo';
@@ -142,6 +142,21 @@ export default function EmailVerification() {
 
   return (
     <AuthCenteredLayout footer={<ProtectedByNote />}>
+      {error && /code/i.test(error) && (
+        <div
+          role="alert"
+          className="mb-4 flex w-full max-w-[490px] items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-red-700"
+        >
+          <AlertTriangle size={18} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
+          <div>
+            <p className="text-xs font-bold tracking-wide uppercase">Invalid verification code</p>
+            <p className="mt-1">
+              The 6-digit code you entered is incorrect or has expired. Please check your inbox or
+              request a fresh security code.
+            </p>
+          </div>
+        </div>
+      )}
       <div className="flex w-full max-w-[490px] flex-col items-center rounded-2xl border border-border-subtle bg-white p-6 text-center shadow-panel sm:p-10">
         <Logo size="sm" />
         <p className="mt-6 text-xs tracking-widest text-gray-500 uppercase">Security Verification</p>
