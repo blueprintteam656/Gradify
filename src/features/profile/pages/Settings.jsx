@@ -495,7 +495,7 @@ export default function Settings() {
       dir={isArabic ? "rtl" : "ltr"}
       lang={language}
       className={`min-h-screen min-w-0 px-3 py-5 font-sans sm:px-6 sm:py-7 lg:px-8 ${
-        isDark ? "bg-[#191D36]" : "bg-[#FAF9F7]"
+        isDark ? "bg-[#191D36] text-white" : "bg-[#FAF9F7] text-[#17264C]"
       }`}
     >
       <div className="mx-auto max-w-[900px]">
