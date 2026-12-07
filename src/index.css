@@ -1,13 +1,145 @@
 @import 'tailwindcss';
 @config '../tailwind.config.js';
 
-/* Base styles */
+/* ============================================================
+   Theme tokens — one palette for the whole app.
+   Light is the default; `.dark` on <html> swaps the values.
+   Components read these through the surface/text tokens below.
+   ============================================================ */
+:root {
+  --app-bg: #f7f9fd;
+  --surface: #ffffff;
+  --surface-2: #f8f9fc;
+  --surface-3: #f3f1ee;
+  --border: #e2e8f0;
+  --border-soft: #eef1f7;
+  --text: #0f1d4a;
+  --text-2: #33415b;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+  --topbar: #ffffff;
+}
+
+.dark {
+  --app-bg: #0f1425;
+  --surface: #181e33;
+  --surface-2: #1e2540;
+  --surface-3: #232b49;
+  --border: #2b3350;
+  --border-soft: #232a44;
+  --text: #e8ecf8;
+  --text-2: #c7d0e6;
+  --text-muted: #9aa7c4;
+  --text-faint: #7c89a8;
+  --topbar: #141a2e;
+}
+
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--text);
 }
 
 .dark body {
-  background-color: #0f172a;
-  color: #e2e8f0;
+  background-color: var(--app-bg);
+  color: var(--text);
 }
+
+/* ============================================================
+   Dark-mode mapping.
+   The existing screens are written with utility classes and a few
+   brand hex values, so instead of duplicating `dark:` variants in
+   every component the same tokens are applied here, once.
+   ============================================================ */
+/* Utility classes used across the app. */
+.dark .bg-white { background-color: var(--surface) !important; }
+.dark .bg-slate-50 { background-color: var(--surface-2) !important; }
+.dark .bg-slate-100 { background-color: var(--surface-3) !important; }
+.dark .text-slate-900, .dark .text-slate-800 { color: var(--text) !important; }
+.dark .text-slate-700, .dark .text-slate-600 { color: var(--text-2) !important; }
+.dark .text-slate-500 { color: var(--text-muted) !important; }
+.dark .text-slate-400 { color: var(--text-faint) !important; }
+.dark .border-slate-300, .dark .border-slate-200 { border-color: var(--border) !important; }
+.dark .border-slate-100 { border-color: var(--border-soft) !important; }
+
+/* Brand hex values written inline in the existing screens.
+   Attribute selectors are used so these keep working no matter how the
+   utility class itself is escaped: light backgrounds become surfaces, dark
+   ink becomes text, light rules become borders, and saturated brand
+   colours (buttons, accents) are left alone. */
+.dark [class~="bg-[#B8C0E8]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#D6DCE8]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#E7E4FF]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#E4E9F1]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#FCE8E8]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#ECECF7]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#EFEDE8]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#ECECFB]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#F1EDFF]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#f3f1ee]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#EEF1FF]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#EDF2FA]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#EEF3FC]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#F0F3F8]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#EEF3FF]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#f5f4f0]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#F5F4F1]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#F5F6F8]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#f8f7f4]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#F7F9FD]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#f8f9fc]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#F8F9FC]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#FBF9F4]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#FAF9F7]"] { background-color: var(--surface-2) !important; }
+.dark [class~="bg-[#F9FBFF]"] { background-color: var(--surface-2) !important; }
+.dark [class~="text-[#0f1d4a]"] { color: var(--text) !important; }
+.dark [class~="text-[#102452]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#17264C]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#1b2559]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#1B2858]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#1b2a5e]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#3A2A8C]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#2a3f86]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#33415B]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#A12E2E]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#4B3BB8]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#3546AC]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#32528D]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#7C3AED]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#555762]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#4059bb]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#4657C5]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#49618D]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#4466A0]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#55709A]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#58709A]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#60708F]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#64718B]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#66738B]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#647697]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#66789C]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#64799D]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#7383A1]"] { color: var(--text-2) !important; }
+.dark [class~="text-[#7483A2]"] { color: var(--text-2) !important; }
+.dark [class~="border-[#D6E0F3]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#DDE3EF]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#E0E7F1]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#E0E7F4]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#E3E8F0]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#E3E8F2]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#E6EAF0]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#ECEBF0]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#E8ECF5]"] { border-color: var(--border) !important; }
+.dark [class~="border-[#EDF0F5]"] { border-color: var(--border) !important; }
+.dark [class~="hover:bg-[#e9e6e1]"]:hover { background-color: var(--surface-3) !important; }
+.dark [class~="hover:bg-[#E2EAF5]"]:hover { background-color: var(--surface-3) !important; }
+.dark [class~="hover:bg-[#EDF2FC]"]:hover { background-color: var(--surface-3) !important; }
+.dark [class~="hover:bg-[#F2F4FF]"]:hover { background-color: var(--surface-3) !important; }
+
+/* Full-height page wrappers pick up the app background. */
+.dark .min-h-screen { background-color: var(--app-bg) !important; }
+
+/* Native controls follow the palette too. */
+.dark input, .dark select, .dark textarea { color: var(--text); }
+.dark select option { background-color: var(--surface); color: var(--text); }

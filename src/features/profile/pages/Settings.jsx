@@ -24,6 +24,7 @@ import {
   getSettings,
   updateSettings,
 } from "../../../services/mock/mockSettingsService";
+import { useThemeContext } from "../../../context/ThemeContext";
 
 const DEFAULT_SETTINGS = {
   theme: "light",
@@ -246,6 +247,11 @@ function SectionHeading({
 }
 
 export default function Settings() {
+  const {
+    theme: activeTheme,
+    setTheme,
+    resolvedTheme,
+  } = useThemeContext();
   const [settings, setSettings] = useState(null);
   const [savedSettings, setSavedSettings] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -317,9 +323,7 @@ export default function Settings() {
   const t = translations[language];
   const isArabic = language === "ar";
 
-  const isDark =
-    settings?.theme === "dark" ||
-    (settings?.theme === "system" && systemDark);
+  const isDark = resolvedTheme === "dark";
 
   const hasChanges =
     Boolean(settings && savedSettings) &&
@@ -521,8 +525,8 @@ export default function Settings() {
 
             <select
               id="settings-theme"
-              value={settings.theme}
-              onChange={(event) => changeField("theme", event.target.value)}
+              value={activeTheme}
+              onChange={(event) => setTheme(event.target.value)}
               className={fieldClass}
             >
               <option value="light">{t.lightMode}</option>
