@@ -185,6 +185,16 @@ export default function Register() {
     try {
       const { user } = await authService.register(form);
 
+      // Supervisors stay inactive until a System Admin approves the request.
+      if (form.role === 'supervisor') {
+        navigate('/waiting-approval', {
+          state: {
+            email: user.email,
+          },
+        });
+        return;
+      }
+
       navigate('/verify-email', {
         state: {
           email: user.email,

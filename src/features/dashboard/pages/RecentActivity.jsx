@@ -151,7 +151,7 @@ export default function RecentActivity() {
                   </span>
                 </div>
                 <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-                  Chronological project updates, task activity, deliverables, meetings, and feedback.
+                  Latest project activity, newest first.
                 </p>
               </div>
               <div className="flex items-center gap-2">

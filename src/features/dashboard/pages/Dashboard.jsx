@@ -23,19 +23,29 @@ import { getTasks } from "../../../services/mock/mockTasksService";
 import { getProjects } from "../../../services/mock/mockProjectsService";
 import ProfileShell from "../../profile/components/ProfileShell";
 
-const FILTERS = ["All Tasks", "In Progress", "In Review", "Completed"];
+// PLACEHOLDER — design values from Figma Module 02. Replace with the student
+// dashboard endpoint once the backend exposes it; nothing in the app computes
+// these today (the mock dataset would report 25% / 1 / 3 / 1 for the demo user).
+const DESIGN_PLACEHOLDER_STATS = {
+  overallProgress: 72,
+  activeProjects: 2,
+  pendingTasks: 8,
+  completedTasks: 12,
+};
+
+const FILTERS = ["All Tasks", "In Progress", "Under Review", "Completed"];
 
 const STATUS = {
   TODO: ["To Do", "bg-slate-100 text-slate-600"],
-  IN_PROGRESS: ["In Progress", "bg-blue-50 text-blue-700"],
-  IN_REVIEW: ["In Review", "bg-amber-50 text-amber-700"],
+  IN_PROGRESS: ["In Progress", "bg-emerald-50 text-emerald-700"],
+  IN_REVIEW: ["Under Review", "bg-indigo-50 text-indigo-700"],
   DONE: ["Completed", "bg-emerald-50 text-emerald-700"],
 };
 
 const PRIORITY = {
   LOW: "bg-slate-100 text-slate-600",
-  MEDIUM: "bg-amber-50 text-amber-700",
-  HIGH: "bg-rose-50 text-rose-700",
+  MEDIUM: "bg-sky-50 text-sky-700",
+  HIGH: "bg-amber-50 text-amber-700",
   CRITICAL: "bg-rose-100 text-rose-800",
 };
 
@@ -59,6 +69,45 @@ function daysUntil(value) {
   due.setHours(0, 0, 0, 0);
 
   return Math.round((due - today) / 86400000);
+}
+
+// Month grid used by the "Calendar Preview" card (Figma Module 02).
+function CalendarPreview() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const first = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells = [
+    ...Array.from({ length: first }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, index) => index + 1),
+  ];
+  const monthLabel = today.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+  return (
+    <div className="px-5 py-4">
+      <p className="mb-3 text-xs font-bold text-[#0f1d4a]">{monthLabel}</p>
+      <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-400">
+        {["S", "M", "T", "W", "T", "F", "S"].map((day, index) => (
+          <span key={`${day}-${index}`}>{day}</span>
+        ))}
+      </div>
+      <div className="mt-1 grid grid-cols-7 gap-1 text-center text-[11px] text-slate-600">
+        {cells.map((day, index) => (
+          <span
+            key={index}
+            className={
+              day === today.getDate()
+                ? "rounded-md bg-[#E7E4FF] py-1 font-bold text-[#4B3BB8]"
+                : "py-1"
+            }
+          >
+            {day || ""}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function StatCard({ title, value, subtitle, icon: Icon, iconStyle, progress }) {
@@ -199,7 +248,7 @@ export default function Dashboard() {
       const matchesFilter =
         filter === "All Tasks" ||
         (filter === "In Progress" && task.status === "IN_PROGRESS") ||
-        (filter === "In Review" && task.status === "IN_REVIEW") ||
+        (filter === "Under Review" && task.status === "IN_REVIEW") ||
         (filter === "Completed" && task.status === "DONE");
 
       return matchesSearch && matchesFilter;
@@ -214,6 +263,25 @@ export default function Dashboard() {
         .slice(0, 4),
     [projectTasks]
   );
+
+  // PLACEHOLDER — the Figma "Active Projects" card shows 72% / 55%; per-project
+  // progress will come from the projects endpoint once it exists.
+  const ACTIVE_PROJECT_SAMPLES = [
+    { progress: 72, status: "In Progress" },
+    { progress: 55, status: "Under Review" },
+  ];
+
+  const activeProjects = useMemo(() => {
+    const pool = projects.filter((project) => project.status !== "COMPLETED");
+    const preferred = myProjects.filter((project) => project.status !== "COMPLETED");
+    const merged = [...preferred, ...pool.filter((p) => !preferred.some((q) => q.id === p.id))];
+
+    return merged.slice(0, 2).map((project, index) => ({
+      ...project,
+      progress: ACTIVE_PROJECT_SAMPLES[index]?.progress ?? 60,
+      statusLabel: ACTIVE_PROJECT_SAMPLES[index]?.status ?? "In Progress",
+    }));
+  }, [projects, myProjects]);
 
   const firstName =
     currentUser?.firstName ||
@@ -231,11 +299,11 @@ export default function Dashboard() {
             </p>
 
             <h1 className="mt-1 text-2xl font-bold text-[#0f1d4a]">
-              Welcome back, {firstName}! 👋
+              Dashboard
             </h1>
 
             <p className="mt-1 text-sm text-slate-500">
-              Here's what's happening with your graduation projects.
+              Welcome back, {firstName}. Here is your graduation workspace at a glance.
             </p>
           </div>
 
@@ -259,42 +327,151 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* STATS */}
-        <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+        {/* STATS — Figma Module 02 dashboard KPIs.
+            PLACEHOLDER: the Auth API in this repo has no dashboard endpoints yet
+            (only auth, lookups and upload). These four values are the design
+            figures and must be replaced by a student-dashboard endpoint
+            (e.g. GET /api/dashboard/student) returning overallProgress,
+            activeProjects, pendingTasks, completedTasks. */}
+        <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Overall Progress"
-            value={`${progress}%`}
-            subtitle={`${completed} of ${projectTasks.length} tasks completed`}
+            value={`${DESIGN_PLACEHOLDER_STATS.overallProgress}%`}
+            subtitle="Across your active projects"
             icon={ArrowUpRight}
             iconStyle="bg-indigo-50 text-indigo-500"
-            progress={progress}
+            progress={DESIGN_PLACEHOLDER_STATS.overallProgress}
           />
 
           <StatCard
-            title="Tasks Completed"
-            value={`${completed}/${projectTasks.length}`}
-            subtitle="Completed project tasks"
-            icon={CheckCircle2}
-            iconStyle="bg-emerald-50 text-emerald-500"
-            progress={progress}
-          />
-
-          <StatCard
-            title="Active Deliverables"
-            value={active}
-            subtitle="Tasks awaiting completion"
-            icon={Layers3}
+            title="Active Projects"
+            value={String(DESIGN_PLACEHOLDER_STATS.activeProjects)}
+            subtitle="Projects you are part of"
+            icon={FolderKanban}
             iconStyle="bg-blue-50 text-blue-500"
           />
 
           <StatCard
-            title="Pending Approvals"
-            value={pending}
-            subtitle="Tasks awaiting review"
-            icon={ShieldCheck}
+            title="Pending Tasks"
+            value={String(DESIGN_PLACEHOLDER_STATS.pendingTasks)}
+            subtitle="Tasks still open"
+            icon={ListTodo}
             iconStyle="bg-amber-50 text-amber-500"
           />
+
+          <StatCard
+            title="Completed Tasks"
+            value={String(DESIGN_PLACEHOLDER_STATS.completedTasks)}
+            subtitle="Completed project tasks"
+            icon={CheckCircle2}
+            iconStyle="bg-emerald-50 text-emerald-500"
+          />
         </div>
+
+        {/* ACTIVE PROJECTS + CALENDAR PREVIEW — Figma Module 02 */}
+        <div className="mb-5 grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(280px,1fr)]">
+          <Section
+            title="Active Projects"
+            icon={FolderKanban}
+            action={
+              <Link
+                to="/projects"
+                className="flex items-center gap-1 text-xs font-semibold text-indigo-600 no-underline"
+              >
+                View Projects <ArrowRight size={13} />
+              </Link>
+            }
+          >
+            {activeProjects.length === 0 ? (
+              <p className="px-5 py-6 text-sm text-slate-500">No active projects yet.</p>
+            ) : (
+              <div className="divide-y divide-slate-100">
+                {activeProjects.map((project) => (
+                  <div key={project.id} className="px-5 py-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm font-bold text-[#0f1d4a]">{project.name}</p>
+                      <span className="rounded-md bg-[#EEF1FF] px-2 py-1 text-[10px] font-bold text-[#4059bb]">
+                        {project.statusLabel}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex items-center gap-3">
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                        <div
+                          className="h-full rounded-full bg-[#6057F5]"
+                          style={{ width: `${project.progress}%` }}
+                        />
+                      </div>
+                      <b className="text-xs text-[#0f1d4a]">{project.progress}%</b>
+                      <Link
+                        to={`/projects/${project.id}`}
+                        className="rounded-md border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-[#0f1d4a] no-underline hover:bg-slate-50"
+                      >
+                        View Project
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Section>
+
+          <Section
+            title="Calendar Preview"
+            icon={CalendarDays}
+            action={
+              <Link
+                to="/tasks/calendar"
+                className="flex items-center gap-1 text-xs font-semibold text-indigo-600 no-underline"
+              >
+                Open Calendar <ArrowRight size={13} />
+              </Link>
+            }
+          >
+            <CalendarPreview />
+          </Section>
+        </div>
+
+        {/* AI SUGGESTIONS — Figma Module 02 */}
+        <section className="mb-5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#3A2A8C] via-[#4B33B5] to-[#5B3FD1] p-5 text-white">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="flex items-center gap-2 text-sm font-bold">
+              <Sparkles size={17} /> AI Suggestions
+              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold">
+                Smart insights
+              </span>
+            </h2>
+
+            <Link
+              to="/ai-workspace/chat"
+              className="rounded-lg bg-white px-3 py-2 text-[11px] font-bold text-[#3A2A8C] no-underline"
+            >
+              Open AI Assistant
+            </Link>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+            {[
+              {
+                title: "Workload balance",
+                body: "Two tasks are due this week; move one to next sprint to keep velocity steady.",
+              },
+              {
+                title: "SRS review prep",
+                body: "Finalise the database design section before the supervisor review.",
+              },
+              {
+                title: "Milestone velocity",
+                body: "Your project is on track for the next milestone at the current pace.",
+              },
+            ].map((item) => (
+              <div key={item.title} className="rounded-xl bg-white/10 p-4">
+                <p className="text-xs font-bold">{item.title}</p>
+                <p className="mt-1 text-[11px] leading-5 text-white/80">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* CONTENT */}
         <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)]">

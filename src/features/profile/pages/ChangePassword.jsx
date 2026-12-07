@@ -90,7 +90,7 @@ export default function ChangePassword() {
           <h1>Change Password</h1>
 
           <p>
-            Update your password to keep your account secure.
+            Update your account password securely.
           </p>
         </div>
 
