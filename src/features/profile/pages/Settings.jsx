@@ -470,464 +470,154 @@ export default function Settings() {
     t.sat,
   ];
 
+  const personalize = isArabic
+    ? "خصّص تجربتك في Gradify."
+    : "Personalize your Gradify experience.";
+  const themeLabel = isArabic ? "المظهر" : "Theme";
+  const languageLabel = isArabic ? "اللغة" : "Language";
+  const enableNotifications = isArabic
+    ? "تفعيل الإشعارات"
+    : "Enable notifications";
+  const notificationsHint = isArabic
+    ? "استقبل إشعارات المشاريع والمهام."
+    : "Receive project and in-app notifications.";
+
+  const fieldClass = `mt-1 w-full rounded-lg border px-3 py-2.5 text-sm outline-none ${
+    isDark
+      ? "border-[#3a3f5e] bg-[#232741] text-white"
+      : "border-[#DDE3EF] bg-white text-[#17264C]"
+  }`;
+
+  const sectionTitle = "text-base font-extrabold";
+
   return (
     <div
       dir={isArabic ? "rtl" : "ltr"}
       lang={language}
       className={`min-h-screen min-w-0 px-3 py-5 font-sans sm:px-6 sm:py-7 lg:px-8 ${
-        isDark ? "bg-[#191D36]" : "bg-[#FAF9F7]"
+        isDark ? "bg-[#191D36] text-white" : "bg-[#FAF9F7] text-[#17264C]"
       }`}
     >
-      <div className="mx-auto max-w-[1280px] space-y-6">
-        {/* Page Header */}
-        <header
-          className={`${card} flex flex-wrap items-center justify-between gap-5 p-4 sm:p-6`}
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E9E9FA] text-[#4657C5]">
-              <SettingsIcon size={25} />
-            </div>
+      <div className="mx-auto max-w-[900px]">
+        <header className="mb-4">
+          <h1 className="text-2xl font-extrabold sm:text-3xl">
+            {t.settings}
+          </h1>
 
-            <div className="min-w-0">
-              <p className={`text-xs font-bold sm:text-sm ${muted}`}>
-                {t.workspace}
-                <span className="text-[#4657C5]">
-                  {" · "}2024/2025
-                </span>
-              </p>
-
-              <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">
-                {t.settings}
-              </h1>
-            </div>
-          </div>
-
-          <Link
-            to="/profile/change-password"
-            className={`flex min-w-0 items-center gap-3 rounded-xl p-3 no-underline ${soft}`}
-          >
-            <Lock
-              size={21}
-              className="shrink-0 text-[#4657C5]"
-            />
-
-            <div className="min-w-0">
-              <p className={`text-sm ${muted}`}>
-                {t.passwordHelp}
-              </p>
-
-              <p className="mt-1 text-sm font-extrabold text-[#4657C5] sm:text-base">
-                {t.changePassword}
-              </p>
-            </div>
-          </Link>
+          <p className={`mt-1 text-sm ${muted}`}>{personalize}</p>
         </header>
 
-        <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(290px,1fr)]">
-          {/* Main Settings */}
-          <div className="min-w-0 space-y-6">
-            {/* Appearance */}
-            <section className={`${card} p-4 sm:p-6`}>
-              <SectionHeading
-                icon={Sun}
-                title={t.appearance}
-                description={t.appearanceDesc}
-                dark={isDark}
-              />
+        <section className={`${card} p-5 sm:p-7`}>
+          {/* Appearance */}
+          <div>
+            <h2 className={sectionTitle}>{t.appearance}</h2>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {themes.map((theme) => {
-                  const Icon = theme.icon;
-                  const selected =
-                    settings.theme === theme.id;
+            <label
+              htmlFor="settings-theme"
+              className={`mt-3 block text-xs font-bold ${muted}`}
+            >
+              {themeLabel}
+            </label>
 
-                  return (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() =>
-                        changeField("theme", theme.id)
-                      }
-                      className={`min-w-0 rounded-xl border p-4 text-start transition-all ${
-                        isDark
-                          ? "border-[#3F4365] bg-[#313553]"
-                          : "border-[#ECEBF0] bg-[#F5F4F1]"
-                      } ${
-                        selected
-                          ? "ring-2 ring-[#4657C5]"
-                          : "hover:border-[#A8AAE0]"
-                      }`}
-                    >
-                      <div className="mb-4 flex items-center justify-between">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4657C5]">
-                          <Icon size={21} />
-                        </div>
+            <select
+              id="settings-theme"
+              value={settings.theme}
+              onChange={(event) => changeField("theme", event.target.value)}
+              className={fieldClass}
+            >
+              <option value="light">{t.lightMode}</option>
+              <option value="dark">{t.darkMode}</option>
+              <option value="system">{t.systemDefault}</option>
+            </select>
+          </div>
 
-                        {selected && (
-                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#4657C5] text-white">
-                            <Check size={18} />
-                          </div>
-                        )}
-                      </div>
+          <hr
+            className={`my-6 border-t ${
+              isDark ? "border-[#313553]" : "border-[#EDF0F5]"
+            }`}
+          />
 
-                      <div
-                        className={`mb-4 h-20 rounded-lg p-3 ${
-                          theme.id === "dark"
-                            ? "bg-[#1C224A]"
-                            : "bg-white"
-                        }`}
-                      >
-                        <div className="h-2 w-1/2 rounded-full bg-[#D0D3DC]" />
-                        <div className="mt-4 h-2 w-3/4 rounded-full bg-[#D0D3DC]" />
-                        <div className="mt-2 h-2 w-1/2 rounded-full bg-[#D0D3DC]" />
-                      </div>
+          {/* Notifications */}
+          <div>
+            <h2 className={sectionTitle}>{t.notifications}</h2>
 
-                      <h3 className="text-base font-extrabold sm:text-lg">
-                        {theme.title}
-                      </h3>
+            <div className="mt-3 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-sm font-bold">{enableNotifications}</p>
 
-                      <p className={`mt-2 text-sm leading-6 ${muted}`}>
-                        {theme.description}
-                      </p>
-                    </button>
-                  );
-                })}
+                <p className={`mt-0.5 text-xs ${muted}`}>
+                  {notificationsHint}
+                </p>
               </div>
-            </section>
 
-            {/* Notifications */}
-            <section className={`${card} p-4 sm:p-6`}>
-              <SectionHeading
-                icon={Bell}
-                title={t.notifications}
-                description={t.notificationsDesc}
-                dark={isDark}
-              />
-
-              <div
-                className={`mt-6 flex items-start gap-3 rounded-xl p-4 sm:gap-4 sm:p-5 ${soft}`}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={Boolean(settings.notificationsEnabled)}
+                aria-label={enableNotifications}
+                onClick={() =>
+                  changeField(
+                    "notificationsEnabled",
+                    !settings.notificationsEnabled
+                  )
+                }
+                className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
+                  settings.notificationsEnabled
+                    ? "bg-[#4657C5]"
+                    : isDark
+                    ? "bg-[#3a3f5e]"
+                    : "bg-[#D6DCE8]"
+                }`}
               >
-                <Laptop
-                  size={24}
-                  className="mt-1 shrink-0 text-[#4657C5]"
-                />
-
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-bold sm:text-lg">
-                    {t.desktopNotifications}
-                  </h3>
-
-                  <p className={`mt-2 text-sm leading-6 ${muted}`}>
-                    {t.desktopDesc}
-                  </p>
-                </div>
-
-                <Toggle
-                  label={t.desktopNotifications}
-                  checked={settings.notificationsEnabled}
-                  onChange={(value) =>
-                    changeField(
-                      "notificationsEnabled",
-                      value
-                    )
-                  }
-                />
-              </div>
-
-              <div className="mt-3">
-                {notifications.map((notification) => {
-                  const Icon = notification.icon;
-
-                  return (
-                    <div
-                      key={notification.id}
-                      className={`flex items-start gap-3 border-b py-5 last:border-b-0 sm:gap-4 ${
-                        isDark
-                          ? "border-[#3B3E60]"
-                          : "border-[#E6E5EF]"
-                      }`}
-                    >
-                      <Icon
-                        size={22}
-                        className="mt-1 shrink-0 text-[#4657C5]"
-                      />
-
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-base font-bold sm:text-lg">
-                          {notification.title}
-                        </h3>
-
-                        <p className={`mt-2 text-sm leading-6 ${muted}`}>
-                          {notification.description}
-                        </p>
-                      </div>
-
-                      <Toggle
-                        label={notification.title}
-                        checked={Boolean(
-                          settings.notificationPreferences[
-                            notification.id
-                          ]
-                        )}
-                        disabled={
-                          !settings.notificationsEnabled
-                        }
-                        onChange={(value) =>
-                          changeNotification(
-                            notification.id,
-                            value
-                          )
-                        }
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Language and Date */}
-            <section className={`${card} p-4 sm:p-6`}>
-              <SectionHeading
-                icon={Globe}
-                title={t.languageRegion}
-                description={t.languageDesc}
-                dark={isDark}
-              />
-
-              <div className="mt-6 grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2">
-                <div className="min-w-0">
-                  <label
-                    htmlFor="settings-language"
-                    className="mb-3 block text-base font-bold sm:text-lg"
-                  >
-                    {t.systemLanguage}
-                  </label>
-
-                  <select
-                    id="settings-language"
-                    value={settings.language}
-                    onChange={(event) =>
-                      changeField(
-                        "language",
-                        event.target.value
-                      )
-                    }
-                    className={`min-h-[56px] w-full min-w-0 rounded-lg border px-3 py-3 text-base ${
-                      isDark
-                        ? "border-[#4A4E70] bg-[#313553] text-white"
-                        : "border-[#DCDDE8] bg-white text-[#17264C]"
-                    }`}
-                  >
-                    <option value="en">
-                      {t.english}
-                    </option>
-                    <option value="ar">
-                      {t.arabic}
-                    </option>
-                  </select>
-                </div>
-
-                <div className="min-w-0">
-                  <label
-                    htmlFor="settings-date"
-                    className="mb-3 block text-base font-bold sm:text-lg"
-                  >
-                    {t.selectDate}
-                  </label>
-
-                  <input
-                    id="settings-date"
-                    type="date"
-                    value={settings.selectedDate || ""}
-                    onChange={(event) =>
-                      changeField(
-                        "selectedDate",
-                        event.target.value
-                      )
-                    }
-                    className={`min-h-[56px] w-full min-w-0 rounded-lg border px-3 py-3 text-base ${
-                      isDark
-                        ? "border-[#4A4E70] bg-[#313553] text-white [color-scheme:dark]"
-                        : "border-[#DCDDE8] bg-white text-[#17264C] [color-scheme:light]"
-                    }`}
-                  />
-
-                  <p className={`mt-3 text-sm leading-6 ${muted}`}>
-                    {t.dateHint}
-                  </p>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          {/* Right Sidebar */}
-          <aside className="min-w-0 space-y-6">
-            {/* Security */}
-            <section className={`${card} p-4 sm:p-5`}>
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ECECF7] text-[#4657C5]">
-                  <ShieldCheck size={24} />
-                </div>
-
-                <div className="min-w-0">
-                  <h2 className="text-lg font-extrabold sm:text-xl">
-                    {t.security}
-                  </h2>
-
-                  <p className={`text-sm ${muted}`}>
-                    {t.credential}
-                  </p>
-                </div>
-              </div>
-
-              <div className={`mt-5 rounded-xl p-4 ${soft}`}>
-                <div className="flex items-center gap-2">
-                  <Lock
-                    size={21}
-                    className="shrink-0 text-[#4657C5]"
-                  />
-
-                  <h3 className="text-base font-extrabold">
-                    {t.authentication}
-                  </h3>
-                </div>
-
-                <p className={`mt-4 text-sm leading-7 ${muted}`}>
-                  {t.authenticationDesc}
-                </p>
-
-                <Link
-                  to="/profile/change-password"
-                  className={`mt-5 block rounded-lg px-3 py-3 text-center text-sm font-bold no-underline ${
-                    isDark
-                      ? "bg-[#41456A] text-white"
-                      : "bg-white text-[#17264C]"
+                <span
+                  className={`absolute top-0.5 size-5 rounded-full bg-white transition-all ${
+                    settings.notificationsEnabled ? "start-5" : "start-0.5"
                   }`}
-                >
-                  {t.changePassword}
-                </Link>
-              </div>
-
-              <p className={`mt-5 text-sm leading-6 ${muted}`}>
-                {t.securityStatus}
-              </p>
-            </section>
-
-            {/* Notification Chart */}
-            <section className={`${card} p-4 sm:p-6`}>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-lg font-extrabold sm:text-xl">
-                  {t.distribution}
-                </h2>
-
-                <span className="text-sm font-bold text-[#4657C5]">
-                  {t.weekly}
-                </span>
-              </div>
-
-              <div className={`mt-6 rounded-lg p-4 ${soft}`}>
-                <div className="flex h-[130px] items-end justify-between gap-2">
-                  {chartValues.map((height, index) => (
-                    <div
-                      key={index}
-                      className="flex h-full min-w-0 flex-1 items-end"
-                    >
-                      <div
-                        className={`w-full rounded-t ${
-                          index === 2
-                            ? "bg-[#4657C5]"
-                            : "bg-[#DADCF5]"
-                        }`}
-                        style={{ height: `${height}%` }}
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-3 flex justify-between gap-1">
-                  {chartDays.map((day, index) => (
-                    <span
-                      key={index}
-                      className={`min-w-0 flex-1 text-center text-[10px] sm:text-xs ${
-                        index === 2
-                          ? "font-extrabold text-[#4657C5]"
-                          : muted
-                      }`}
-                    >
-                      {day}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                <span className={`text-sm ${muted}`}>
-                  {t.chartPreview}
-                </span>
-
-                <span className="text-xs font-bold text-[#4657C5]">
-                  {t.illustrative}
-                </span>
-              </div>
-            </section>
-
-            {/* Project */}
-            <section className={`${card} overflow-hidden`}>
-              <div className="relative flex h-[150px] items-end overflow-hidden bg-gradient-to-br from-[#575B93] via-[#353A73] to-[#23294E] p-5">
-                <GraduationCap
-                  size={85}
-                  className="absolute end-5 top-5 text-white/20"
                 />
-
-                <span className="relative rounded-md bg-white/20 px-3 py-2 text-sm font-bold text-white">
-                  {t.activeProject}
-                </span>
-              </div>
-
-              <div className="p-5">
-                <h3 className="text-lg font-extrabold">
-                  {t.projectUnavailable}
-                </h3>
-
-                <p className={`mt-3 text-sm leading-7 ${muted}`}>
-                  {t.projectDesc}
-                </p>
-
-                <div className="mt-5 flex items-start gap-3 text-[#4657C5]">
-                  <Info size={20} className="mt-1 shrink-0" />
-
-                  <p className="text-sm leading-6">
-                    {t.settingsScope}
-                  </p>
-                </div>
-              </div>
-            </section>
-          </aside>
-        </div>
-
-        {/* Save and Reset */}
-        <footer
-          className={`${card} flex flex-wrap items-center justify-between gap-5 p-4 sm:p-6`}
-        >
-          <div className="flex min-w-0 max-w-[700px] items-start gap-3">
-            <Info
-              size={22}
-              className="mt-1 shrink-0 text-[#4657C5]"
-            />
-
-            <p className={`text-sm leading-7 sm:text-base ${muted}`}>
-              {t.resetDesc}
-            </p>
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <hr
+            className={`my-6 border-t ${
+              isDark ? "border-[#313553]" : "border-[#EDF0F5]"
+            }`}
+          />
+
+          {/* Language */}
+          <div>
+            <h2 className={sectionTitle}>
+              {isArabic ? "اللغة" : "Language"}
+            </h2>
+
+            <label
+              htmlFor="settings-language"
+              className={`mt-3 block text-xs font-bold ${muted}`}
+            >
+              {languageLabel}
+            </label>
+
+            <select
+              id="settings-language"
+              value={settings.language}
+              onChange={(event) => changeField("language", event.target.value)}
+              className={fieldClass}
+            >
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+
+          {/* Actions */}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleReset}
               disabled={saving}
-              className={`rounded-lg px-4 py-3 text-sm font-bold disabled:opacity-50 sm:text-base ${
-                isDark ? "text-white" : "text-[#17264C]"
+              className={`rounded-lg border px-5 py-2.5 text-sm font-bold disabled:opacity-50 ${
+                isDark
+                  ? "border-[#3a3f5e] text-white"
+                  : "border-[#DDE3EF] text-[#17264C]"
               }`}
             >
               {t.reset}
@@ -937,18 +627,17 @@ export default function Settings() {
               type="button"
               onClick={handleSave}
               disabled={saving || !hasChanges}
-              className="flex items-center gap-2 rounded-lg bg-[#4657C5] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#3546AC] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+              className="rounded-lg bg-[#17264C] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#22345f] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <Check size={19} />
               {saving ? t.saving : t.save}
             </button>
           </div>
-        </footer>
+        </section>
 
         {message && (
           <p
             role="status"
-            className={`rounded-lg px-5 py-4 text-sm font-semibold ${
+            className={`mt-4 rounded-lg px-5 py-4 text-sm font-semibold ${
               message.type === "error"
                 ? "bg-[#FCE8E8] text-[#A12E2E]"
                 : "bg-[#ECECFB] text-[#3546AC]"

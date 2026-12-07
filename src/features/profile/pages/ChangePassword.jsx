@@ -1,9 +1,12 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, LockKeyhole, ArrowLeft } from "lucide-react";
 import "./ChangePassword.css";
 
 export default function ChangePassword() {
+  const navigate = useNavigate();
+
   const [passwords, setPasswords] = useState({
     current: "",
     new: "",
@@ -17,6 +20,14 @@ export default function ChangePassword() {
   });
 
   const [message, setMessage] = useState("");
+
+  const [showAll, setShowAll] = useState(false);
+
+  const toggleShowAll = (e) => {
+    const next = e.target.checked;
+    setShowAll(next);
+    setVisible({ current: next, new: next, confirm: next });
+  };
 
   const togglePassword = (field) => {
     setVisible((prev) => ({
@@ -139,8 +150,18 @@ export default function ChangePassword() {
 
             <div className="password-hint">
               <LockKeyhole size={15} />
-              Password must contain at least 8 characters.
+              At least 8 characters with uppercase, lowercase, number and
+              special character.
             </div>
+
+            <label className="show-password">
+              <input
+                type="checkbox"
+                checked={showAll}
+                onChange={toggleShowAll}
+              />
+              Show password
+            </label>
 
             {message && (
               <div className="change-message">
@@ -148,9 +169,19 @@ export default function ChangePassword() {
               </div>
             )}
 
-            <button type="submit" className="update-button">
-              Update Password
-            </button>
+            <div className="change-actions">
+              <button
+                type="button"
+                className="cancel-button"
+                onClick={() => navigate("/profile")}
+              >
+                Cancel
+              </button>
+
+              <button type="submit" className="update-button">
+                Save Password
+              </button>
+            </div>
 
           </form>
         </div>

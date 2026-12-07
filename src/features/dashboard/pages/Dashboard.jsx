@@ -21,6 +21,7 @@ import {
 import { useAuth } from "../../../hooks/useAuth";
 import { getTasks } from "../../../services/mock/mockTasksService";
 import { getProjects } from "../../../services/mock/mockProjectsService";
+import usersData from "../../../mocks/data/users.json";
 import ProfileShell from "../../profile/components/ProfileShell";
 
 // PLACEHOLDER — design values from Figma Module 02. Replace with the student
@@ -137,6 +138,34 @@ function StatCard({ title, value, subtitle, icon: Icon, iconStyle, progress }) {
       )}
     </article>
   );
+}
+
+function initialsOf(name) {
+  return String(name || "?")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
+
+function timeAgo(value) {
+  if (!value) return "—";
+
+  const diff = Date.now() - new Date(value).getTime();
+  const minutes = Math.max(0, Math.round(diff / 60000));
+
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+
+  const days = Math.round(hours / 24);
+  if (days === 1) return "Yesterday";
+  if (days < 7) return `${days} days ago`;
+
+  return formatDate(value);
 }
 
 function Section({ title, icon: Icon, action, children }) {
@@ -283,6 +312,37 @@ export default function Dashboard() {
     }));
   }, [projects, myProjects]);
 
+  const recentActivity = useMemo(() => {
+    return [...tasks]
+      .filter((task) => task.updatedAt || task.dueDate)
+      .sort(
+        (a, b) =>
+          new Date(b.updatedAt || b.createdAt || b.dueDate) -
+          new Date(a.updatedAt || a.createdAt || a.dueDate)
+      )
+      .slice(0, 3)
+      .map((task) => {
+        const person = usersData.find(
+          (user) => user.id === task.assigneeId
+        );
+        const actor =
+          task.assignee ||
+          person?.name ||
+          task.assigneeName ||
+          task.owner ||
+          "Team member";
+
+        return {
+          id: task.id,
+          actor,
+          initials: initialsOf(actor),
+          title: task.title || "Untitled task",
+          action: task.updatedAt ? "updated a task" : "created a task",
+          ago: timeAgo(task.updatedAt || task.createdAt || task.dueDate),
+        };
+      });
+  }, [tasks]);
+
   const firstName =
     currentUser?.firstName ||
     currentUser?.name?.split(" ")[0] ||
@@ -307,23 +367,41 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-start gap-2">
             <button
               type="button"
               onClick={() => setRefresh((value) => value + 1)}
-              aria-label="Refresh dashboard"
-              className="flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-600 hover:bg-slate-50"
             >
-              <RefreshCw size={16} />
+              <RefreshCw size={14} />
+              Refresh Dashboard
             </button>
 
-            <Link
-              to="/tasks/create"
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-3 text-xs font-semibold text-white no-underline hover:bg-indigo-600"
-            >
-              <Plus size={15} />
-              New Task
-            </Link>
+            <div className="flex flex-col items-end gap-1">
+              {myProjects.length === 0 ? (
+                <Link
+                  to="/projects/create"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0f1d4a] px-4 py-3 text-xs font-semibold text-white no-underline hover:bg-[#16295f]"
+                >
+                  <Plus size={15} />
+                  Create Project
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  title="Available only to eligible students not leading an active project"
+                  className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-[#0f1d4a]/50 px-4 py-3 text-xs font-semibold text-white"
+                >
+                  <Plus size={15} />
+                  Create Project
+                </button>
+              )}
+
+              <span className="text-[10px] text-slate-400">
+                Available only to eligible students not leading an active project
+              </span>
+            </div>
           </div>
         </div>
 
@@ -670,23 +748,65 @@ export default function Dashboard() {
           {/* RIGHT SIDE */}
           <aside className="min-w-0 space-y-5">
             <Section
-              title="Supervisor Feedback"
-              icon={MessageSquareText}
+              title="Recent Activity"
+              icon={ListTodo}
+              action={
+                <Link
+                  to="/dashboard/recent-activity"
+                  className="flex items-center gap-1 text-xs font-semibold text-indigo-600 no-underline"
+                >
+                  View all
+                  <ArrowRight size={12} />
+                </Link>
+              }
             >
-              <div className="flex flex-col items-center px-5 py-9 text-center">
-                <div className="rounded-full bg-indigo-50 p-3 text-indigo-500">
-                  <MessageSquareText size={20} />
-                </div>
-                <p className="mt-3 text-xs font-bold text-[#0f1d4a]">
-                  No feedback yet
-                </p>
-                <p className="mt-1 text-xs leading-5 text-slate-400">
-                  Supervisor feedback will appear here when available.
-                </p>
+              <div className="divide-y divide-slate-100">
+                {recentActivity.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`/tasks/${item.id}`}
+                    className="flex items-center gap-3 px-5 py-3 no-underline hover:bg-indigo-50"
+                  >
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[10px] font-bold text-indigo-600">
+                      {item.initials}
+                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-bold text-[#0f1d4a]">
+                        {item.actor} {item.action}
+                      </p>
+                      <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                        {item.title} · Task
+                      </p>
+                    </div>
+
+                    <span className="shrink-0 text-[10px] text-slate-400">
+                      {item.ago}
+                    </span>
+                  </Link>
+                ))}
+
+                {!loading && recentActivity.length === 0 && (
+                  <p className="px-5 py-9 text-center text-xs text-slate-400">
+                    No activity yet.
+                  </p>
+                )}
               </div>
             </Section>
 
-            <Section title="Upcoming Deadlines" icon={CalendarDays}>
+            <Section
+              title="Upcoming Deadlines"
+              icon={CalendarDays}
+              action={
+                <Link
+                  to="/dashboard/upcoming-deadlines"
+                  className="flex items-center gap-1 text-xs font-semibold text-indigo-600 no-underline"
+                >
+                  View all
+                  <ArrowRight size={12} />
+                </Link>
+              }
+            >
               <div className="space-y-3 p-4">
                 {deadlines.map((task) => {
                   const days = daysUntil(task.dueDate);
@@ -710,12 +830,18 @@ export default function Dashboard() {
                         </p>
                       </div>
 
-                      <span className="shrink-0 text-[10px] font-bold text-indigo-600">
-                        {days < 0
-                          ? `${Math.abs(days)}d late`
-                          : days === 0
-                          ? "Today"
-                          : `${days}d left`}
+                      <span
+                        className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-bold ${
+                          PRIORITY[task.priority] || PRIORITY.LOW
+                        }`}
+                      >
+                        {task.priority === "HIGH"
+                          ? "High"
+                          : task.priority === "MEDIUM"
+                          ? "Medium"
+                          : task.priority === "LOW"
+                          ? "Low"
+                          : task.priority || "—"}
                       </span>
                     </Link>
                   );
