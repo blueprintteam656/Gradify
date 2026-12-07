@@ -1,6 +1,7 @@
 
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AlertTriangle } from 'lucide-react';
 
 import AuthCenteredLayout from '../../../layouts/AuthCenteredLayout';
 import Logo from '../../../components/ui/Logo';
@@ -53,6 +54,7 @@ export default function Register() {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
+  const [stepBanner, setStepBanner] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [profilePreviewUrl, setProfilePreviewUrl] = useState(null);
 
@@ -103,6 +105,7 @@ export default function Register() {
   };
 
   const handleFieldChange = (name, value) => {
+    if (stepBanner) setStepBanner(false);
     if (name === 'profilePicture') {
       updatePreview(value);
     }
@@ -147,6 +150,7 @@ export default function Register() {
   const goToStep = (index) => {
     setErrors({});
     setServerError('');
+    setStepBanner(false);
     setStep(index);
   };
 
@@ -171,9 +175,12 @@ export default function Register() {
     const firstInvalid = Object.keys(stepErrors)[0];
 
     if (firstInvalid) {
+      setStepBanner(true);
       setFocusTarget(firstInvalid);
       return;
     }
+
+    setStepBanner(false);
 
     if (step < LAST_STEP) {
       setStep(step + 1);
@@ -219,8 +226,26 @@ export default function Register() {
 
   const StepComponent = STEP_COMPONENTS[step];
 
+  const BANNER_COPY = [
+    'personal information',
+    'academic information',
+    'security',
+  ];
+
   return (
     <AuthCenteredLayout>
+      {stepBanner && (
+        <div
+          role="alert"
+          className="mb-4 flex w-full max-w-[640px] items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          <AlertTriangle size={18} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
+          <p>
+            <span className="font-semibold">Registration incomplete.</span> Please fill in all
+            required {BANNER_COPY[step]} fields and correct the highlighted errors.
+          </p>
+        </div>
+      )}
       <div className="flex w-full max-w-[640px] flex-col gap-10 rounded-xl border border-border-subtle bg-white p-6 shadow-panel sm:p-10">
         <header className="flex flex-col items-center gap-[7px] text-center">
           <Logo size="md" />

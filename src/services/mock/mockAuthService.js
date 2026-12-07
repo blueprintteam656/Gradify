@@ -182,11 +182,22 @@ export async function register(payload) {
   return { user: toPublicUser(user) };
 }
 
+// Wrong-code counter, so the screen can show "N attempts remaining" like the Figma frame.
+let verificationAttempts = 0;
+const MAX_VERIFICATION_ATTEMPTS = 5;
+
 export async function verifyEmail(email, code) {
   await delay(800);
   const user = findUserByEmail(email);
   if (!user) throw new Error('We couldn’t find this sign-up. Please register again.');
-  if (code !== MOCK_VERIFICATION_CODE) throw new Error('Invalid verification code.');
+  if (code !== MOCK_VERIFICATION_CODE) {
+    verificationAttempts += 1;
+    const left = Math.max(0, MAX_VERIFICATION_ATTEMPTS - verificationAttempts);
+    throw new Error(
+      `The code you entered does not match our records. ${left} attempt${left === 1 ? '' : 's'} remaining.`,
+    );
+  }
+  verificationAttempts = 0;
   user.isVerified = true;
   return { user: toPublicUser(user) };
 }
